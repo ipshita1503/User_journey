@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Swiggy Dineout — Paying the Bill Journey Map</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet"/>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:#F9F7F4;padding:40px 32px;min-width:1100px;color:#1a1a18}
+  
+  .page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-icon{width:44px;height:44px;border-radius:12px;background:#FC8019;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#fff}
+  .brand-name{font-family:'DM Serif Display',serif;font-size:26px;color:#1a1a18}
+  .brand-sub{font-size:12px;color:#888;margin-top:-2px}
+  .header-right{text-align:right}
+  .flow-badge{background:#1a1a18;color:#fff;font-size:12px;font-weight:600;padding:5px 14px;border-radius:20px;display:inline-block;margin-bottom:4px}
+  .flow-title{font-size:18px;font-weight:700;color:#1a1a18}
+  .flow-sub{font-size:12px;color:#888}
+
+  .journey-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:separate;border-spacing:0;border-radius:16px;overflow:hidden;border:1px solid #E8E4DE;background:#fff;box-shadow:0 2px 16px rgba(0,0,0,0.07)}
+
+  .th-blank{background:#F2EFE9;padding:14px 12px;border-right:1px solid #E8E4DE;border-bottom:2px solid #E8E4DE;width:100px}
+  .th-blank span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#888}
+  .stage-th{padding:14px 12px 12px;text-align:center;background:#fff;border-bottom:2px solid;border-right:1px solid #E8E4DE}
+  .stage-th:last-child{border-right:none}
+  .stage-num{font-size:10px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;margin-bottom:4px}
+  .stage-icon{font-size:22px;display:block;margin-bottom:5px}
+  .stage-name{font-size:13px;font-weight:700;color:#1a1a18;line-height:1.2}
+
+  .row-label{background:#F7F4EF;border-right:1px solid #E8E4DE;border-bottom:1px solid #E8E4DE;padding:14px 12px;vertical-align:top;width:100px}
+  .row-label .rl-icon{font-size:18px;display:block;margin-bottom:5px}
+  .row-label .rl-text{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#666;line-height:1.4}
+
+  .dc{padding:12px 12px;vertical-align:top;border-right:1px solid #E8E4DE;border-bottom:1px solid #E8E4DE;background:#fff}
+  .dc:last-child{border-right:none}
+  tr:last-child .dc,.tr-last .dc{border-bottom:none}
+  tr:last-child .row-label,.tr-last .row-label{border-bottom:none}
+
+  .cell-list{list-style:none;padding:0}
+  .cell-list li{font-size:12px;color:#333;padding:2px 0 2px 13px;position:relative;line-height:1.5}
+  .cell-list li::before{content:'·';position:absolute;left:0;color:#bbb;font-size:18px;top:-2px}
+
+  .pill{display:inline-block;font-size:11px;font-weight:500;padding:3px 9px;border-radius:10px;margin:2px 2px 2px 0;line-height:1.4}
+
+  .emo-cell{text-align:center;padding:14px 12px}
+  .emo-face{font-size:28px;display:block;margin-bottom:5px}
+  .emo-label{font-size:11px;font-weight:600;color:#555}
+
+  .pain-tag{font-size:11px;font-weight:500;display:block;padding:5px 9px;margin:3px 0;border-radius:7px;border-left:3px solid;line-height:1.4}
+  .sol-tag{font-size:11px;display:block;padding:5px 9px;margin:3px 0;border-radius:7px;background:#FFF8F2;border-left:3px solid #FC8019;color:#333;line-height:1.4}
+
+  .divider-row td{background:#FFF8F2;border-bottom:1px solid #E8E4DE;padding:7px 14px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#FC8019}
+  .opp-cell{background:#FFFBF6;padding:12px 12px;vertical-align:top;border-right:1px solid #E8E4DE;border-bottom:none}
+  .opp-cell:last-child{border-right:none}
+  .opp-tag{display:flex;gap:7px;align-items:flex-start;margin:2px 0}
+  .opp-dot{width:7px;height:7px;border-radius:50%;background:#FC8019;flex-shrink:0;margin-top:4px}
+  .opp-text{font-size:12px;color:#333;line-height:1.5}
+
+  .emo-chart-td{padding:6px 12px 10px;background:#FAFAFA;border-bottom:1px solid #E8E4DE}
+  .emo-chart-blank{background:#F7F4EF;border-right:1px solid #E8E4DE;border-bottom:1px solid #E8E4DE;padding:8px 12px}
+  .emo-chart-blank span{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#888;display:block;margin-top:4px}
+
+  .footer{margin-top:20px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+  .legend-item{display:flex;align-items:center;gap:6px;font-size:11px;color:#666}
+  .legend-dot{width:10px;height:10px;border-radius:50%}
+  .footer-right{margin-left:auto;font-size:11px;color:#aaa}
+
+  /* Critical moment callout */
+  .critical-badge{display:inline-block;background:#FFF0F0;color:#D94040;font-size:10px;font-weight:700;padding:2px 7px;border-radius:8px;margin-bottom:4px;border:1px solid #FFCDD2}
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="brand">
+    <div class="brand-icon">S</div>
+    <div>
+      <div class="brand-name">Swiggy Dineout</div>
+      <div class="brand-sub">Customer Journey Map</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="flow-badge">Flow 2 of 2</div>
+    <div class="flow-title">Paying the Bill</div>
+    <div class="flow-sub">Meal ends → bill request → offer application → payment → post-dining</div>
+  </div>
+</div>
+
+<div class="journey-wrap">
+<table>
+  <thead>
+  <tr>
+    <th class="th-blank"><span>Stage →</span></th>
+    <th class="stage-th" style="border-color:#4ECDC4">
+      <span class="stage-icon">🍴</span>
+      <div class="stage-num" style="color:#4ECDC4">Stage 1</div>
+      <div class="stage-name">Meal Ends</div>
+    </th>
+    <th class="stage-th" style="border-color:#F7931E">
+      <span class="stage-icon">🧾</span>
+      <div class="stage-num" style="color:#F7931E">Stage 2</div>
+      <div class="stage-name">Request Bill</div>
+    </th>
+    <th class="stage-th" style="border-color:#FF6B6B">
+      <span class="stage-icon">🏷️</span>
+      <div class="stage-num" style="color:#FF6B6B">Stage 3</div>
+      <div class="stage-name">Apply Offer</div>
+    </th>
+    <th class="stage-th" style="border-color:#6C63FF">
+      <span class="stage-icon">💳</span>
+      <div class="stage-num" style="color:#6C63FF">Stage 4</div>
+      <div class="stage-name">Pay via App</div>
+    </th>
+    <th class="stage-th" style="border-color:#2ECC71">
+      <span class="stage-icon">⭐</span>
+      <div class="stage-num" style="color:#2ECC71">Stage 5</div>
+      <div class="stage-name">Post-Dining</div>
+    </th>
+  </tr>
+  </thead>
+  <tbody>
+
+  <!-- CUSTOMER ACTIONS -->
+  <tr>
+    <td class="row-label"><span class="rl-icon">👤</span><span class="rl-text">Customer Actions</span></td>
+    <td class="dc">
+      <ul class="cell-list">
+        <li>Finishes meal</li>
+        <li>Opens Swiggy app</li>
+        <li>Navigates to active booking</li>
+        <li>Sees "Pay via Swiggy" CTA</li>
+      </ul>
+    </td>
+    <td class="dc">
+      <ul class="cell-list">
+        <li>Asks waiter for bill or scans QR</li>
+        <li>Bill appears on app or paper</li>
+        <li>Verifies items &amp; amounts</li>
+        <li>Flags discrepancies if any</li>
+      </ul>
+    </td>
+    <td class="dc">
+      <div class="critical-badge">⚠ Critical Moment</div>
+      <ul class="cell-list">
+        <li>Checks available Dineout offers</li>
+        <li>Selects applicable discount</li>
+        <li>Applies promo code or auto-offer</li>
+        <li>Verifies final discounted total</li>
+      </ul>
+    </td>
+    <td class="dc">
+      <ul class="cell-list">
+        <li>Chooses UPI / card / wallet</li>
+        <li>Confirms split or full pay</li>
+        <li>Completes transaction</li>
+        <li>Gets digital receipt</li>
+      </ul>
+    </td>
+    <td class="dc">
+      <ul class="cell-list">
+        <li>Rates restaurant in-app</li>
+        <li>Sees Swiggy coins earned</li>
+        <li>Shares experience / refers</li>
+        <li>Browses future recommendations</li>
+      </ul>
+    </td>
+  </tr>
+
+  <!-- TOUCHPOINTS -->
+  <tr>
+    <td class="row-label"><span class="rl-icon">📍</span><span class="rl-text">Touchpoints</span></td>
+    <td class="dc">
+      <span class="pill" style="background:#EDFAFA;color:#1A8C84">Active Booking Card</span>
+      <span class="pill" style="background:#EDFAFA;color:#1A8C84">Pay Now CTA</span>
+    </td>
+    <td class="dc">
+      <span class="pill" style="background:#FFF6EC;color:#C47008">Table QR Code</span>
+      <span class="pill" style="background:#FFF6EC;color:#C47008">Waiter / POS</span>
+      <span class="pill" style="background:#FFF6EC;color:#C47008">Swiggy Bill Screen</span>
+    </td>
+    <td class="dc">
+      <span class="pill" style="background:#FFF0F0;color:#D94040">Offers Widget</span>
+      <span class="pill" style="background:#FFF0F0;color:#D94040">Promo Code Field</span>
+      <span class="pill" style="background:#FFF0F0;color:#D94040">Auto-apply Banner</span>
+    </td>
+    <td class="dc">
+      <span class="pill" style="background:#F0EFFF;color:#4A44CC">UPI / Cards</span>
+      <span class="pill" style="background:#F0EFFF;color:#4A44CC">Split Bill Feature</span>
+      <span class="pill" style="background:#F0EFFF;color:#4A44CC">Swiggy Money</span>
+    </td>
+    <td class="dc">
+      <span class="pill" style="background:#EAFAF1;color:#1A9E55">Rating Prompt</span>
+      <span class="pill" style="background:#EAFAF1;color:#1A9E55">Swiggy Coins</span>
+      <span class="pill" style="background:#EAFAF1;color:#1A9E55">Refer a Friend</span>
+    </td>
+  </tr>
+
+  <!-- EMOTION FACES -->
+  <tr>
+    <td class="row-label"><span class="rl-icon">😊</span><span class="rl-text">Customer Emotion</span></td>
+    <td class="dc emo-cell"><span class="emo-face">😊</span><div class="emo-label" style="color:#1A8C84">Satisfied</div></td>
+    <td class="dc emo-cell"><span class="emo-face">😤</span><div class="emo-label" style="color:#C47008">Impatient</div></td>
+    <td class="dc emo-cell"><span class="emo-face">😕</span><div class="emo-label" style="color:#D94040">Confused</div></td>
+    <td class="dc emo-cell"><span class="emo-face">😌</span><div class="emo-label" style="color:#4A44CC">Relieved</div></td>
+    <td class="dc emo-cell"><span class="emo-face">😁</span><div class="emo-label" style="color:#1A9E55">Happy</div></td>
+  </tr>
+
+  <!-- EMOTION CURVE -->
+  <tr>
+    <td class="emo-chart-blank"><span>Emotion Curve</span></td>
+    <td colspan="5" class="emo-chart-td">
+      <svg width="100%" viewBox="0 0 700 60" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="lg2" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#4ECDC4"/>
+            <stop offset="55%" stop-color="#FF6B6B"/>
+            <stop offset="100%" stop-color="#2ECC71"/>
+          </linearGradient>
+        </defs>
+        <line x1="10" y1="30" x2="690" y2="30" stroke="#E0DDD6" stroke-width="0.8" stroke-dasharray="5 4"/>
+        <text x="2" y="14" font-size="9" fill="#bbb" font-family="DM Sans,sans-serif">High</text>
+        <text x="2" y="48" font-size="9" fill="#bbb" font-family="DM Sans,sans-serif">Low</text>
+        <!-- Satisfied(12) → Impatient(34) → Confused(42) → Relieved(18) → Happy(8) -->
+        <path d="M 60,12 C 100,12 140,34 200,34 C 260,34 280,42 340,42 C 400,42 440,18 480,18 C 540,18 600,8 660,8"
+          fill="none" stroke="url(#lg2)" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="60"  cy="12" r="5" fill="#4ECDC4"/>
+        <circle cx="200" cy="34" r="5" fill="#F7931E"/>
+        <circle cx="340" cy="42" r="5" fill="#FF6B6B"/>
+        <circle cx="480" cy="18" r="5" fill="#6C63FF"/>
+        <circle cx="660" cy="8"  r="5" fill="#2ECC71"/>
+        <text x="60"  y="26" font-size="9" fill="#4ECDC4" text-anchor="middle" font-family="DM Sans,sans-serif">Satisfied</text>
+        <text x="200" y="48" font-size="9" fill="#F7931E" text-anchor="middle" font-family="DM Sans,sans-serif">Impatient</text>
+        <text x="340" y="55" font-size="9" fill="#FF6B6B" text-anchor="middle" font-family="DM Sans,sans-serif">Confused</text>
+        <text x="480" y="32" font-size="9" fill="#6C63FF" text-anchor="middle" font-family="DM Sans,sans-serif">Relieved</text>
+        <text x="660" y="22" font-size="9" fill="#2ECC71" text-anchor="middle" font-family="DM Sans,sans-serif">Happy</text>
+      </svg>
+    </td>
+  </tr>
+
+  <!-- PAIN POINTS -->
+  <tr>
+    <td class="row-label"><span class="rl-icon">⚡</span><span class="rl-text">Pain Points</span></td>
+    <td class="dc">
+      <span class="pain-tag" style="background:#EDFAFA;border-color:#4ECDC4;color:#0B6E6B">"Pay via Swiggy" CTA buried inside booking card — not visible</span>
+    </td>
+    <td class="dc">
+      <span class="pain-tag" style="background:#FFF6EC;border-color:#F7931E;color:#9C5A00">Bill items often mismatch vs paper bill</span>
+      <span class="pain-tag" style="background:#FFF6EC;border-color:#F7931E;color:#9C5A00">QR code not available at all venues</span>
+    </td>
+    <td class="dc">
+      <span class="pain-tag" style="background:#FFF0F0;border-color:#FF6B6B;color:#C0392B">Offer shows but doesn't apply — confusing eligibility</span>
+      <span class="pain-tag" style="background:#FFF0F0;border-color:#FF6B6B;color:#C0392B">Minimum bill conditions buried in fine print</span>
+    </td>
+    <td class="dc">
+      <span class="pain-tag" style="background:#F0EFFF;border-color:#6C63FF;color:#3A35AA">Split-bill UX complex for 4+ people</span>
+      <span class="pain-tag" style="background:#F0EFFF;border-color:#6C63FF;color:#3A35AA">App payment not accepted at some venues</span>
+    </td>
+    <td class="dc">
+      <span class="pain-tag" style="background:#EAFAF1;border-color:#2ECC71;color:#1A7A3F">Rating prompt too immediate — no buffer time</span>
+      <span class="pain-tag" style="background:#EAFAF1;border-color:#2ECC71;color:#1A7A3F">Swiggy coins expiry not clearly communicated</span>
+    </td>
+  </tr>
+
+  <!-- SOLUTIONS -->
+  <tr>
+    <td class="row-label"><span class="rl-icon">💡</span><span class="rl-text">Solutions</span></td>
+    <td class="dc">
+      <span class="sol-tag">Floating "Pay Now" sticky button triggered after 45+ min dwell time</span>
+    </td>
+    <td class="dc">
+      <span class="sol-tag">Live bill sync via restaurant POS integration</span>
+      <span class="sol-tag">Universal QR onboarding mandate for all Dineout venues</span>
+    </td>
+    <td class="dc">
+      <span class="sol-tag">Inline T&amp;C tooltip next to each offer — visible, not buried</span>
+      <span class="sol-tag">Real-time eligibility check before user reaches payment screen</span>
+    </td>
+    <td class="dc">
+      <span class="sol-tag">Simplified split-bill: tap each person's items or divide equally</span>
+      <span class="sol-tag">Fallback: shareable payment request link outside the app</span>
+    </td>
+    <td class="dc">
+      <span class="sol-tag">Delay rating prompt 30 min — send as push notification later</span>
+      <span class="sol-tag">Coins summary with clear expiry date on reward screen</span>
+    </td>
+  </tr>
+
+  <!-- OPPORTUNITIES DIVIDER -->
+  <tr class="divider-row">
+    <td colspan="6">⭐ &nbsp;Opportunities</td>
+  </tr>
+
+  <!-- OPPORTUNITIES -->
+  <tr class="tr-last">
+    <td class="row-label" style="background:#FFFBF6;border-bottom:none"><span class="rl-icon">🚀</span><span class="rl-text">Opportunity</span></td>
+    <td class="opp-cell">
+      <div class="opp-tag"><span class="opp-dot"></span><span class="opp-text">In-app waiter call + add-on ordering without leaving the table</span></div>
+    </td>
+    <td class="opp-cell">
+      <div class="opp-tag"><span class="opp-dot"></span><span class="opp-text">AI-itemised receipt categorised per person — useful for expense claims</span></div>
+    </td>
+    <td class="opp-cell">
+      <div class="opp-tag"><span class="opp-dot"></span><span class="opp-text">Personalised offers based on dining frequency &amp; cuisine preference</span></div>
+    </td>
+    <td class="opp-cell">
+      <div class="opp-tag"><span class="opp-dot"></span><span class="opp-text">Swiggy Pay "dining mode" — auto-detects venue &amp; pre-loads bill on tap</span></div>
+    </td>
+    <td class="opp-cell" style="border-right:none">
+      <div class="opp-tag"><span class="opp-dot"></span><span class="opp-text">Post-meal "Dine again?" instant re-booking nudge with loyalty benefit</span></div>
+    </td>
+  </tr>
+
+  </tbody>
+</table>
+</div>
+
+<div class="footer">
+  <div class="legend-item"><span class="legend-dot" style="background:#FF6B6B"></span> High friction</div>
+  <div class="legend-item"><span class="legend-dot" style="background:#F7931E"></span> Medium friction</div>
+  <div class="legend-item"><span class="legend-dot" style="background:#2ECC71"></span> Positive moment</div>
+  <div class="legend-item"><span class="legend-dot" style="background:#FC8019"></span> Swiggy opportunity</div>
+  <div class="footer-right">Swiggy Dineout · Dining-in Experience · Flow 2 of 2</div>
+</div>
+
+</body>
+</html>
